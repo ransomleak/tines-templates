@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": "RansomLeak: Assign Phishing Training (example)",
+  "description": "Example caller Story. On a phishing event, calls the 'RansomLeak: Assign Training' sub-story with exercise_slug=double-barrel-phishing. Re-select the sub-story in the Send to Story action after import, and confirm exercise_slug against GET /api/integration/exercises.",
+  "guid": "a9f242324a7cf8a15dd036f730143105",
+  "exported_at": "2026-06-15T00:00:00Z",
+  "agents": [
+    {
+      "type": "Agents::WebhookAgent",
+      "name": "Phishing Alert",
+      "disabled": false,
+      "guid": "6ff20dcf75ba159dc9d6b2944297508e",
+      "options": {
+        "secret": "9e503315aef96e4b624684f27030ec0f",
+        "verbs": "post"
+      },
+      "keep_events_for": 86400
+    },
+    {
+      "type": "Agents::SendToStoryAgent",
+      "name": "Assign RansomLeak Training",
+      "disabled": false,
+      "guid": "57aca509f7f53185b3f4e156c0bdc03e",
+      "options": {
+        "story": "{% story RansomLeak: Assign Training %}",
+        "payload": {
+          "exercise_slug": "double-barrel-phishing",
+          "email": "{{ .phishing_alert.user_email }}",
+          "idempotency_key": "phishing-{{ .phishing_alert.alert_id }}",
+          "trigger_type": "phishing",
+          "story_name": "RansomLeak Phishing IR",
+          "callback_url": ""
+        }
+      },
+      "schedule": null,
+      "keep_events_for": 86400
+    }
+  ],
+  "links": [
+    {
+      "source": 0,
+      "receiver": 1
+    }
+  ],
+  "control_links": [],
+  "diagram_layout": "{\"6ff20dcf75ba159dc9d6b2944297508e\": [-450, 45], \"57aca509f7f53185b3f4e156c0bdc03e\": [-450, 165]}",
+  "send_to_story_enabled": false,
+  "send_to_stories": []
+}

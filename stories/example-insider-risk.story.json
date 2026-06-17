@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": "RansomLeak: Assign Data-Handling Training (example)",
+  "description": "Example caller Story. On a insider-risk event, calls the 'RansomLeak: Assign Training' sub-story with exercise_slug=data-leakage. Re-select the sub-story in the Send to Story action after import, and confirm exercise_slug against GET /api/integration/exercises.",
+  "guid": "739e4338c61af2c2717b7e3694776821",
+  "exported_at": "2026-06-15T00:00:00Z",
+  "agents": [
+    {
+      "type": "Agents::WebhookAgent",
+      "name": "DLP Alert",
+      "disabled": false,
+      "guid": "0063ba1630edd457ab8c95b8313c57dd",
+      "options": {
+        "secret": "6463c9a06d6e4fd9c9265e07e96e6c2f",
+        "verbs": "post"
+      },
+      "keep_events_for": 86400
+    },
+    {
+      "type": "Agents::SendToStoryAgent",
+      "name": "Assign RansomLeak Training",
+      "disabled": false,
+      "guid": "f002696f03f4e90ab2e962a323d9eb44",
+      "options": {
+        "story": "{% story RansomLeak: Assign Training %}",
+        "payload": {
+          "exercise_slug": "data-leakage",
+          "email": "{{ .dlp_alert.user_email }}",
+          "idempotency_key": "insider-risk-{{ .dlp_alert.event_id }}",
+          "trigger_type": "insider-risk",
+          "story_name": "RansomLeak Insider Risk",
+          "callback_url": ""
+        }
+      },
+      "schedule": null,
+      "keep_events_for": 86400
+    }
+  ],
+  "links": [
+    {
+      "source": 0,
+      "receiver": 1
+    }
+  ],
+  "control_links": [],
+  "diagram_layout": "{\"0063ba1630edd457ab8c95b8313c57dd\": [-450, 45], \"f002696f03f4e90ab2e962a323d9eb44\": [-450, 165]}",
+  "send_to_story_enabled": false,
+  "send_to_stories": []
+}

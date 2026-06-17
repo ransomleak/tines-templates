@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": "RansomLeak: Assign Secure-Config Training (example)",
+  "description": "Example caller Story. On a cloud-misconfig event, calls the 'RansomLeak: Assign Training' sub-story with exercise_slug=cloud-sharing-controls. Re-select the sub-story in the Send to Story action after import, and confirm exercise_slug against GET /api/integration/exercises.",
+  "guid": "154b53d18a8c3566c06b617de41eb99f",
+  "exported_at": "2026-06-15T00:00:00Z",
+  "agents": [
+    {
+      "type": "Agents::WebhookAgent",
+      "name": "Misconfig Alert",
+      "disabled": false,
+      "guid": "3b3d8f441594c2a7142d034d4e2f5967",
+      "options": {
+        "secret": "1ec501df3f448cd12a6e705fe1c79fbd",
+        "verbs": "post"
+      },
+      "keep_events_for": 86400
+    },
+    {
+      "type": "Agents::SendToStoryAgent",
+      "name": "Assign RansomLeak Training",
+      "disabled": false,
+      "guid": "d568effcf60feb3d5e2b638c0929b32d",
+      "options": {
+        "story": "{% story RansomLeak: Assign Training %}",
+        "payload": {
+          "exercise_slug": "cloud-sharing-controls",
+          "email": "{{ .misconfig_alert.engineer_email }}",
+          "idempotency_key": "cloud-misconfig-{{ .misconfig_alert.finding_id }}",
+          "trigger_type": "cloud-misconfig",
+          "story_name": "RansomLeak Cloud Misconfig",
+          "callback_url": ""
+        }
+      },
+      "schedule": null,
+      "keep_events_for": 86400
+    }
+  ],
+  "links": [
+    {
+      "source": 0,
+      "receiver": 1
+    }
+  ],
+  "control_links": [],
+  "diagram_layout": "{\"3b3d8f441594c2a7142d034d4e2f5967\": [-450, 45], \"d568effcf60feb3d5e2b638c0929b32d\": [-450, 165]}",
+  "send_to_story_enabled": false,
+  "send_to_stories": []
+}
